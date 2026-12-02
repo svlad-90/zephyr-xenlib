@@ -35,6 +35,9 @@ void xs_set_default_timeout(xenlib_osal_timeout_t tout);
 /**
  * @brief Initialize the XenStore API implementation.
  *
+ * Repeated calls return 0 while the initialized client remains ready. A fatal
+ * setup or runtime transport failure is terminal; later calls return -EIO.
+ *
  * @retval 0 on success.
  * @retval -errno on failure.
  */
